@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospital Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/hospital.css">
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <a href="index.html">← Back to Home</a>
+  </div>
+
+  <!-- MAIN -->
+  <div class="container">
+
+    <div class="login-card">
+
+      <!-- ICON -->
+      <div class="icon">🏥</div>
+
+      <h2>Hospital Login</h2>
+      <p class="subtitle">
+        Authorized access for hospital and blood bank staff only
+      </p>
+
+      <form id="loginForm">
+
+        <label>Username</label>
+        <input type="text" placeholder="Enter your username" required>
+
+        <label>Password</label>
+        <input type="password" placeholder="Enter your password" required>
+
+        <!-- DEMO BOX -->
+        <div class="demo-box">
+          <strong>Demo Credentials:</strong>
+          <p>Username: <span>demo</span></p>
+          <p>Password:  <span>demo</span></p>
+        </div>
+
+        <button type="submit" class="btn">Login to Hospital Dashboard</button>
+
+      </form>
+
+      <hr>
+
+      <p class="secure">
+        🔒 This is a secure area. Only authorized hospital and blood bank personnel should access this dashboard.
+      </p>
+
+    </div>
+
+    <p class="bottom-link">
+      Are you a donor or patient? <a href="donor.html">Go to Donor Portal</a>
+    </p>
+
+  </div>
+
+  <script src="js/hospital.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blood Donation System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar animate-navbar">
+    <div class="logo">
+      <span>🩸</span> LifeLink
+    </div>
+
+    <div class="nav-buttons">
+      <a href="donor.html">
+  <button class="donor-btn">Donor Portal</button>
+       </a>
+       <a href="hospital.html">
+      <button class="hospital-btn">Hospital Login</button>
+      </a>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+
+    <div class="hero-text animate-hero-text">
+      <h1>Save Lives Through Blood Donation</h1>
+
+      <p>
+        Connect donors with patients in need. Our emergency matching system helps
+        hospitals and blood banks quickly find suitable donors during critical situations.
+      </p>
+
+      <div class="buttons">
+        <button class="primary animate-heartbeat" onclick="goToRegister()">
+          ❤️ Become a Donor
+        </button>
+
+        <a href="./request.html" class="secondary-btn">Request Blood</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+  <img src="blood.png" alt="Blood Sample" class="animate-float">
+</div>
+
+  </section>
+
+<section class="how-it-works">
+
+  <h2 class="fade-in-section">How It Works</h2>
+  <p class="subtitle fade-in-section">
+    A comprehensive system designed for donors, patients, and healthcare providers
+  </p>
+
+  <div class="cards">
+
+    <!-- CARD 1 -->
+<div class="card fade-in-section">
+  <div class="icon">
+    <!-- Users Icon -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="9" cy="7" r="4"></circle>
+      <path d="M17 11a4 4 0 1 0-2-7"></path>
+      <path d="M3 21v-2a4 4 0 0 1 4-4h4"></path>
+      <path d="M17 21v-2a4 4 0 0 0-3-3.87"></path>
+    </svg>
+  </div>
+  <h3>Donor Registration</h3>
+  <p>Register as a blood donor and keep your profile updated with availability status and donation history.</p>
+</div>
+
+    <!-- CARD 2 -->
+<div class="card fade-in-section">
+  <div class="icon">
+    <!-- Search Icon -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </svg>
+  </div>
+  <h3>Smart Matching</h3>
+  <p>Advanced blood group matching system finds the most suitable and available donors based on location.</p>
+</div>
+
+    <!-- CARD 3 -->
+<div class="card fade-in-section">
+  <div class="icon">
+    <!-- Clock Icon -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"></circle>
+      <polyline points="12 6 12 12 16 14"></polyline>
+    </svg>
+  </div>
+  <h3>Emergency Requests</h3>
+  <p>Submit urgent blood requests with priority levels and get matched with nearby donors instantly.</p>
+</div>
+
+    <!-- CARD 4 -->
+<div class="card fade-in-section">
+  <div class="icon">
+    <!-- Shield Icon -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"></path>
+    </svg>
+  </div>
+  <h3>Secure & Private</h3>
+  <p>Role-based access control ensures sensitive medical data is accessible only to authorized personnel.</p>
+</div>
+
+</section>
+
+
+<section class="dashboards">
+
+  <h2 class="fade-in-section">Two Separate Dashboards</h2>
+  <p class="subtitle fade-in-section">
+    Designed with security and controlled access in mind
+  </p>
+
+  <div class="dashboard-container">
+
+    <!-- LEFT CARD -->
+    <div class="dashboard-card red fade-in-section">
+      <div class="card-header">
+        <div class="icon red-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.8 4.6c-1.5-1.6-4-1.6-5.5 0L12 8l-3.3-3.4c-1.5-1.6-4-1.6-5.5 0-1.6 1.7-1.6 4.3 0 6l8.8 9 8.8-9c1.6-1.7 1.6-4.3 0-6z"/>
+          </svg>
+        </div>
+        <h3>Donor & Patient Dashboard</h3>
+      </div>
+
+      <p class="desc">
+        Public-facing dashboard for blood donors and patients
+      </p>
+
+      <ul class="list red-list">
+        <li>Register and update donor information</li>
+        <li>View donation history and availability status</li>
+        <li>Submit emergency blood requests</li>
+        <li>Search for available donors by blood group</li>
+      </ul>
+
+      <a href="donor.html" class="red-btn">Access Donor Portal</a>
+    </div>
+
+    <!-- RIGHT CARD -->
+    <div class="dashboard-card blue fade-in-section">
+      <div class="card-header">
+        <div class="icon blue-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+        </div>
+        <h3>Hospital / Blood Bank Dashboard</h3>
+      </div>
+
+      <p class="desc">
+        Restricted access for authorized healthcare staff only
+      </p>
+
+      <ul class="list blue-list">
+        <li>View and manage all donor records</li>
+        <li>Process emergency blood requests</li>
+        <li>Access complete donation history</li>
+        <li>Generate reports and statistics</li>
+      </ul>
+
+      <a href="hospital.html" class="blue-btn">Hospital Login</a>
+    </div>
+
+  </div>
+
+</section>
+
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- LEFT -->
+    <div class="footer-col">
+      <div class="logo">
+        <span class="title"> 🩸 LifeLink</span>
+      </div>
+
+      <p class="footer-text">
+        Connecting donors with patients in need, saving lives 
+        one donation at a time.
+      </p>
+    </div>
+
+    <!-- CENTER -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Become a Donor</a></li>
+        <li><a href="#">Find Donors</a></li>
+        <li><a href="#">Emergency Request</a></li>
+        <li><a href="#">Hospital Login</a></li>
+      </ul>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Email: support@blooddonation.org</p>
+      <p>Phone: +1-800-DONATE</p>
+      <p>Emergency: 108</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Blood Donation & Emergency Matching System. All rights reserved.
+  </div>
+
+</footer>
+
+  <!-- JS -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>

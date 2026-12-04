@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Donor Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <a href="donor.html">← Back to Portal</a>
+    <h3>🩸 My Donor Profile</h3>
+  </div>
+
+  <!-- MAIN -->
+  <div class="container">
+
+    <!-- PROFILE CARD -->
+    <div class="card">
+
+      <div class="header">
+        <h2 id="name">Name</h2>
+        <span class="status">Available</span>
+      </div>
+
+      <p class="id">Donor ID: <span id="id">D001</span></p>
+
+      <div class="grid">
+
+        <div>
+          <label>Blood Group</label>
+          <div class="badge" id="blood">A+</div>
+
+          <label>Age</label>
+          <p id="age">21 years</p>
+
+          <label>Email</label>
+          <p id="email">email@gmail.com</p>
+
+          <label>Last Donation Date</label>
+          <p id="lastDonation">Never</p>
+        </div>
+
+        <div>
+          <label>Contact Number</label>
+          <p id="phone">1234567890</p>
+
+          <label>Location</label>
+          <p id="location">City</p>
+        </div>
+
+      </div>
+
+      <!-- TOGGLE -->
+      <div class="toggle-box">
+        <span>Availability Status</span>
+        <input type="checkbox" id="availabilityToggle" checked>
+      </div>
+
+    </div>
+
+    <!-- COOLDOWN ALERT -->
+    <div id="cooldownAlert" class="cooldown-alert" style="display: none;">
+      <div class="icon">🛡️</div>
+      <div>
+        <h4>Safe Donation Interval</h4>
+        <p>You are in a recovery period. Next available: <strong id="nextDate">N/A</strong></p>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="card">
+      <h3>Donation History</h3>
+      <div id="historyList">
+        <p class="empty-state">No donation records yet.</p>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat red">
+        <h2>0</h2>
+        <p>Total Donations</p>
+      </div>
+
+      <div class="stat blue">
+        <h2>0</h2>
+        <p>Lives Impacted</p>
+      </div>
+
+      <div class="stat green">
+        <span>Ready to Donate</span>
+        <p>Current Status</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/profile.js"></script>
+</body>
+</html>

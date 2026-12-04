@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donor Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/donor.css">
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <a href="index.html">← Back to Portal</a>
+    <div class="title"><span>🩸</span> Donor Portal</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="container">
+
+    <h1>Welcome to the Donor Portal</h1>
+    <p class="subtitle">
+      Manage your donor profile, view donation history, and help save lives
+    </p>
+
+    <!-- CARDS -->
+    <div class="card-grid">
+
+      <!-- CARD 1 -->
+      <div class="card">
+        <div class="icon red">➕</div>
+        <h3>Register as Donor</h3>
+        <p>
+          Join our community of life-savers. Register your details and become a blood donor today.
+        </p>
+        <button class="btn red-btn" onclick="goRegister()">Get Started</button>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="card">
+        <div class="icon blue">🕒</div>
+        <h3>My Donor Profile</h3>
+        <p>
+          View your donation history, update availability status, and manage your donor information.
+        </p>
+        <button class="btn light-btn" onclick="window.location.href='profile.html'">View Profile</button>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="card" id="searchCard">
+        <div class="icon green">🔍</div>
+        <h3>Find Donors</h3>
+        <p>
+          Search for available donors by blood group and location. View limited public information.
+        </p>
+        <div id="searchForm" style="display: none; margin-top: 15px; text-align: left;">
+          <select id="searchBlood" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #ddd;">
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+          <input type="text" id="searchLocation" placeholder="Enter City or Area" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #ddd; box-sizing: border-box;">
+          <button class="btn green-btn" onclick="executeSearch()" style="width: 100%;">Search</button>
+        </div>
+        <button class="btn light-btn" id="toggleSearchBtn" onclick="toggleSearch()">Search Now</button>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="card emergency">
+        <div class="icon red">❗</div>
+        <h3>Emergency Blood Request</h3>
+        <p>
+          Submit an urgent blood request with priority level. Get matched with suitable donors quickly.
+        </p>
+        <a href="request.html?v=3">
+        <button class="btn red-btn">Request Blood</button>
+        </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SEARCH RESULTS SECTION -->
+    <div id="searchResults" style="display: none; margin-top: 30px;">
+      <h3 style="margin-bottom: 15px;">Search Results</h3>
+      <div id="resultsContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+        <!-- Results injected here -->
+      </div>
+    </div>
+
+    <!-- INFO BOX -->
+    <div class="info-box">
+      <h4>Important Information</h4>
+      <ul>
+        <li>Donors must be at least 18 years old</li>
+        <li>A safe recovery period of 3 months is recommended between donations</li>
+        <li>Keep your availability status updated to help emergency requests</li>
+        <li>Your personal contact information is kept confidential and secure</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script src="js/donor.js"></script>
+
+</body>
+</html>

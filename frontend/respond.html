@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Emergency Request Response</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background-color: #f7fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .response-card { background: white; max-width: 500px; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; }
+    .response-card h2 { color: #e53e3e; margin-top: 0; }
+    .response-card p { color: #4a5568; margin-bottom: 30px; font-size: 1.1rem; }
+    .actions { display: flex; gap: 15px; justify-content: center; }
+    .btn-yes { background: #48bb78; color: white; border: none; padding: 15px 30px; border-radius: 8px; font-size: 1rem; cursor: pointer; transition: 0.2s; font-weight: bold; }
+    .btn-yes:hover { background: #38a169; transform: translateY(-2px); }
+    .btn-no { background: #e2e8f0; color: #4a5568; border: none; padding: 15px 30px; border-radius: 8px; font-size: 1rem; cursor: pointer; transition: 0.2s; font-weight: bold; }
+    .btn-no:hover { background: #cbd5e0; transform: translateY(-2px); }
+    #msgBox { display: none; margin-top: 25px; padding: 15px; border-radius: 8px; font-weight: bold; }
+    .msg-success { background: #f0fff4; color: #2f855a; border: 1px solid #c6f6d5; }
+    .msg-error { background: #fff5f5; color: #c53030; border: 1px solid #fed7d7; }
+  </style>
+</head>
+<body>
+
+  <div class="response-card" id="mainCard">
+    <h2>🩸 Urgent Blood Request</h2>
+    <p>A nearby hospital requires blood that matches your profile immediately. Are you available to donate?</p>
+    
+    <div class="actions">
+      <button class="btn-yes" onclick="submitResponse('Accepted')">Yes, I can donate</button>
+      <button class="btn-no" onclick="submitResponse('Declined')">No, next time</button>
+    </div>
+
+    <div id="msgBox"></div>
+  </div>
+
+  <script>
+    // Get query parameters (e.g. ?req=1&donor=2&status=Accepted)
+    const urlParams = new URLSearchParams(window.location.search);
+    const reqId = urlParams.get('req');
+    const donorId = urlParams.get('donor');
+    const prefillStatus = urlParams.get('status');
+
+    async function submitResponse(status) {
+      if(!reqId || !donorId) {
+        showMsg("Invalid Link", false);
+        return;
+      }
+
+      try {
+        const res = await fetch("/match/response", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ request_id: reqId, donor_id: donorId, status: status })
+        });
+
+        if(res.ok) {
+          showMsg(status === "Accepted" ? "Thank you! The hospital has been notified and will contact you shortly." : "We understand. Your status has been updated.", true);
+          document.querySelector(".actions").style.display = "none";
+        } else {
+          showMsg("Failed to connect to the server.", false);
+        }
+      } catch (err) {
+        showMsg("Network error occurred.", false);
+      }
+    }
+
+    function showMsg(txt, success) {
+      const b = document.getElementById("msgBox");
+      b.style.display = "block";
+      b.className = success ? "msg-success" : "msg-error";
+      b.innerText = txt;
+    }
+
+    // Auto-submit if status was included in the link
+    if (prefillStatus) {
+      document.querySelector(".actions").style.display = "none";
+      submitResponse(prefillStatus);
+    }
+  </script>
+
+</body>
+</html>

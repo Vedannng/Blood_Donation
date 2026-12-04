@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donor Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/register.css">
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <a href="donor.html">← Back to Portal</a>
+    <div class="title"><span>🩸</span> Donor Registration</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="container">
+    <div class="form-card">
+
+      <h2>Register as a Blood Donor</h2>
+      <p class="subtext">
+        Join our community and help save lives. Please provide accurate information.
+      </p>
+
+      <form id="donorForm">
+
+        <label>Full Name *</label>
+        <input type="text" id="r_name" required placeholder="Enter your full name">
+
+        <label>Age *</label>
+        <input type="number" id="r_age" required placeholder="Must be 18 or older">
+
+        <label>Blood Group *</label>
+        <select id="r_blood" required>
+          <option value="">Select your blood group</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>O+</option><option>O-</option>
+          <option>AB+</option><option>AB-</option>
+        </select>
+
+        <label>Contact Number *</label>
+        <input type="text" id="r_phone" required placeholder="+1-555-0123">
+
+        <label>Email Address</label>
+        <input type="email" id="r_email" required placeholder="your.email@example.com">
+
+        <label>Location *</label>
+        <input type="text" id="r_location" required placeholder="City, State">
+
+        <hr style="border:0; border-top:1px solid #e2e8f0; margin:25px 0;">
+        <h3 style="margin-top:0; color:#2b6cb0;">Medical History</h3>
+
+        <label>Height</label>
+        <input type="text" id="m_height" placeholder="e.g., 170cm or 5'7">
+
+        <label>Weight</label>
+        <input type="text" id="m_weight" placeholder="e.g., 70kg or 154lbs">
+
+        <label>Pre-existing Conditions</label>
+        <input type="text" id="m_conditions" placeholder="e.g., Asthma, Hypertension (or None)">
+
+        <label>Current Medications</label>
+        <input type="text" id="m_medications" placeholder="e.g., Amlodipine (or None)">
+
+        <label>Allergies</label>
+        <input type="text" id="m_allergies" placeholder="e.g., Peanuts, Penicillin (or None)">
+
+        <label>Last Blood Donation Date</label>
+        <input type="date" id="m_last_donation_date">
+
+        <label>Additional Notes</label>
+        <input type="text" id="m_notes" placeholder="Any other details">
+
+        <!-- REQUIREMENTS -->
+        <div class="requirements">
+          <h4>Donor Requirements:</h4>
+          <ul>
+            <li>Must be at least 18 years old</li>
+            <li>In good health condition</li>
+            <li>No recent illness or infection</li>
+            <li>Maintain 3-month gap between donations</li>
+          </ul>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="buttons">
+          <button type="submit" class="primary">Register as Donor</button>
+          <button type="button" class="btn secondary" onclick="cancel()">Cancel</button>
+        </div>
+
+      </form>
+
+      <div class="footnote">
+        Already registered? <a href="profile.html">View your profile</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="js/register.js"></script>
+
+</body>
+</html>

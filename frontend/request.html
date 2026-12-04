@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Emergency Blood Request</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/request.css">
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <a href="donor.html">← Back to Portal</a>
+    <div class="title"><span>🩸</span> Emergency Blood Request</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="container">
+
+    <!-- ALERT -->
+    <div class="alert">
+      <strong>Emergency Blood Request</strong>
+      <p>This form is for urgent blood requirements. Hospital staff will be notified immediately.</p>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-card">
+
+      <h2>Submit Emergency Request</h2>
+      <p class="subtext">Please provide accurate information for faster processing</p>
+
+      <form id="requestForm">
+
+        <label>Patient Name *</label>
+        <input type="text" id="reqPatient" required placeholder="Enter patient's full name">
+
+        <label>Patient Location / Address *</label>
+        <input type="text" id="reqLocation" required placeholder="Enter city, ward, or address">
+
+        <label>Blood Group Required *</label>
+        <select id="reqBlood" required>
+          <option>Select required blood group</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>O+</option><option>O-</option>
+          <option>AB+</option><option>AB-</option>
+        </select>
+
+
+        <label>Hospital / Blood Bank *</label>
+        <select id="reqHospital" required>
+          <option>Select hospital or blood bank</option>
+          <option>City Hospital</option>
+          <option>Red Cross Bank</option>
+        </select>
+
+        <label>Contact Number *</label>
+        <input type="text" id="reqContact" required placeholder="+1-555-0123">
+
+        <!-- INFO BOX -->
+        <div class="info-box">
+          <h4>What happens next:</h4>
+          <ul>
+            <li>Request is sent to hospital</li>
+            <li>Matching donors are notified</li>
+            <li>Hospital contacts suitable donors</li>
+            <li>You will be notified</li>
+          </ul>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="buttons">
+          <button type="submit" class="btn red">Submit Emergency Request</button>
+          <button type="button" class="btn gray" onclick="cancel()">Cancel</button>
+        </div>
+
+      </form>
+
+      <p class="footer-note">
+        For immediate emergencies, please call <span>108</span>
+      </p>
+
+    </div>
+
+  </div>
+
+  <script src="js/request.js?v=2"></script>
+
+</body>
+</html>
